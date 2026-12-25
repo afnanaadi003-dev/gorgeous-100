@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Most Gorgeous & Talented Men — Ashy Haven Summer Raindrop Hunting</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ash: {
+              950: '#14191c',
+              900: '#1e2428',
+              800: '#283036',
+              700: '#354048',
+              600: '#47555f',
+            },
+            rain: {
+              100: '#e6f0f5',
+              200: '#c7dce6',
+              300: '#a5c4d4',
+              400: '#7ea6bc',
+              500: '#5a8399',
+            },
+            dusk: {
+              200: '#ecd0b3',
+              300: '#e0b88f',
+              400: '#d4a373',
+              500: '#b88554',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Ashy Haven Summer Raindrop Atmospheric Styling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #14191c;
+      color: #e6f0f5;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(165, 196, 212, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(212, 163, 115, 0.07), transparent 38%),
+                  linear-gradient(180deg, #161b1f 0%, #1e2428 45%, #171c20 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Animated Raindrop Canvas Layer */
+    #rainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.72;
+      transition: opacity 0.5s ease;
+    }
+
+    #rainCanvas.hidden-rain {
+      opacity: 0;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(40, 48, 54, 0.72) 0%, rgba(24, 30, 34, 0.84) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(165, 196, 212, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(165, 196, 212, 0.42);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5), 0 0 24px rgba(165, 196, 212, 0.12);
+    }
+
+    /* Spotlight styling for #7 Dev */
+    .dev-spotlight-card {
+      border-color: rgba(212, 163, 115, 0.55) !important;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 0 28px rgba(212, 163, 115, 0.16) !important;
+    }
+
+    .glass-panel {
+      background: rgba(26, 32, 37, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(165, 196, 212, 0.18);
+    }
+
+    /* Subtle raindrop glint over portraits */
+    .portrait-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(165, 196, 212, 0.04) 0%, transparent 45%, rgba(20, 25, 28, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .portrait-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      filter: saturate(0.88) contrast(1.04);
+    }
+
+    .glass-card:hover .portrait-img {
+      transform: scale(1.06);
+      filter: saturate(1.05) contrast(1.06);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14191c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #354048;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5a8399;
+    }
+
+    /* Hide scrollbar for filter strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal fade animation */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle pulse for live badge */
+    @keyframes mistPulse {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .mist-dot {
+      animation: mistPulse 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="text-rain-100 antialiased selection:bg-rain-300/30 selection:text-white">
+
+  <!-- Animated Summer Raindrop Glass Canvas -->
+  <canvas id="rainCanvas"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Sticky Glass Navbar -->
+    <header class="sticky top-0 z-30 border-b border-rain-300/15 bg-ash-950/75 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-rain-300/25 to-dusk-400/25 border border-rain-300/30 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-rain-200" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-white truncate">Ashy Haven</span>
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-widest bg-rain-300/10 text-rain-200 border border-rain-300/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-dusk-400 mist-dot"></span>
+                Live 100
+              </span>
+            </div>
+            <p class="text-[11px] text-rain-300/75 truncate">100 Men Worldwide &bull; Summer Raindrop Hunting Edition</p>
+          </div>
+        </div>
+
+        <!-- Navbar Actions -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Jump to #7 Dev -->
+          <button id="jumpDevBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-dusk-400/15 hover:bg-dusk-400/25 text-dusk-200 border border-dusk-400/40 transition active:scale-95">
+            <span class="w-1.5 h-1.5 rounded-full bg-dusk-400"></span>
+            <span>#7 Dev</span>
+          </button>
+
+          <!-- Saved Favorites Toggle -->
+          <button id="favFilterBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-ash-800/80 hover:bg-ash-700 text-rain-100 border border-rain-300/20 transition active:scale-95">
+            <svg id="favFilterIcon" class="w-4 h-4 text-dusk-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span class="hidden sm:inline">Saved</span>
+            <span id="favCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-rain-300/15 text-rain-100">0</span>
+          </button>
+
+          <!-- Rain Effect Toggle -->
+          <button id="rainToggleBtn" type="button" title="Toggle Summer Raindrop Glass Effect"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-rain-300/15 hover:bg-rain-300/25 text-rain-100 border border-rain-300/30 transition active:scale-95">
+            <svg class="w-4 h-4 text-rain-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" class="hidden" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5m0 15V21m9-9h-1.5M4.5 12H3m15.364-6.364l-1.06 1.06M6.696 17.304l-1.06 1.06M18.364 18.364l-1.06-1.06M6.696 6.696l-1.06-1.06" />
+            </svg>
+            <span id="rainToggleLabel" class="hidden md:inline">Rain: On</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-10 pb-6 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+          <!-- Subtle Dusk Glow -->
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-dusk-400/10 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-rain-300/10 blur-3xl pointer-events-none"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ash-900/80 border border-rain-300/20 text-[11px] uppercase tracking-[0.2em] text-rain-200 mb-4">
+                <span>Editorial Global Directory</span>
+                <span class="text-dusk-400">&bull;</span>
+                <span>100 Men Worldwide</span>
+              </div>
+              <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.08]">
+                100 Most Gorgeous &amp; <span class="italic text-dusk-300 font-normal">Talented Men</span> in the World
+              </h1>
+              <p class="mt-4 text-sm sm:text-base text-rain-200/80 max-w-2xl leading-relaxed">
+                An atmospheric <span class="text-rain-100 font-medium">Ashy Haven Summer Raindrop Hunting</span> tribute spanning Hollywood, Tollywood, Bollywood, Europe, East Asia, Latin America, Middle East, Africa &amp; Oceania. Click any portrait to open his biography, <span class="text-dusk-200">8-slide Timeline of Thoughts</span>, notable works, and <span class="text-dusk-200">5 Signature Looks</span>.
+              </p>
+            </div>
+
+            <!-- Featured #7 Dev Quick Card -->
+            <div class="shrink-0 w-full lg:w-80">
+              <button id="heroDevCardBtn" type="button"
+                class="w-full text-left rounded-2xl p-4 bg-ash-900/85 hover:bg-ash-800/90 border border-dusk-400/45 transition flex items-center gap-4 group active:scale-[0.99]">
+                <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-dusk-400/40 bg-ash-800">
+                  <img id="heroDevThumb" alt="Dev (Deepak Adhikari)" class="w-full h-full object-cover object-top" />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 rounded bg-dusk-400/20 text-dusk-200 text-[10px] font-semibold uppercase tracking-wider">Rank #7</span>
+                    <span class="text-[11px] text-rain-300/80 truncate">West Bengal, India</span>
+                  </div>
+                  <div class="font-serif text-xl font-semibold text-white group-hover:text-dusk-200 transition truncate mt-0.5">Dev (Deepak Adhikari)</div>
+                  <div class="text-[11px] text-rain-300/75 truncate">Tollywood Megastar &bull; 8 Thoughts &bull; 5 Looks</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats Strip -->
+          <div class="relative mt-6 pt-5 border-t border-rain-300/15 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center sm:text-left">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-white">100</div>
+              <div class="text-[11px] uppercase tracking-wider text-rain-300/70">Curated Icons</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-dusk-300">7</div>
+              <div class="text-[11px] uppercase tracking-wider text-rain-300/70">Global Regions</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-white">800</div>
+              <div class="text-[11px] uppercase tracking-wider text-rain-300/70">Timeline Thoughts</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-semibold text-rain-200">500</div>
+              <div class="text-[11px] uppercase tracking-wider text-rain-300/70">Signature Looks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="px-4 sm:px-6 lg:px-8 pb-6">
+      <div class="max-w-7xl mx-auto space-y-3">
+        <!-- Search & Profession Row -->
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-rain-300/70 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Search by name, country, industry, or rank (e.g. Dev, Korea, India, Actor)..."
+              class="w-full pl-10 pr-10 py-3 rounded-2xl bg-ash-900/80 border border-rain-300/20 focus:border-rain-300/60 focus:outline-none text-sm text-white placeholder-rain-300/50 transition" />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-rain-300/70 hover:text-white p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="professionSelect"
+              class="px-4 py-3 rounded-2xl bg-ash-900/80 border border-rain-300/20 focus:border-rain-300/60 focus:outline-none text-sm text-rain-100 cursor-pointer">
+              <option value="All">All Professions</option>
+              <option value="Actor">Actors &amp; Directors</option>
+              <option value="Musician">Musicians &amp; Singers</option>
+              <option value="Athlete">Athletes &amp; Legends</option>
+              <option value="Model">Models &amp; Icons</option>
+            </select>
+
+            <div class="px-3.5 py-3 rounded-2xl bg-ash-900/60 border border-rain-300/15 text-xs text-rain-200 whitespace-nowrap">
+              Showing <span id="visibleCount" class="font-semibold text-white">100</span> / 100
+            </div>
+          </div>
+        </div>
+
+        <!-- Region Filter Chips -->
+        <div id="regionChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 100 Men Directory Grid -->
+    <main class="flex-1 px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="max-w-7xl mx-auto">
+        <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
+          <!-- 100 Cards Rendered Here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden glass-panel rounded-3xl p-12 text-center mt-6">
+          <p class="font-serif text-2xl text-white mb-2">No profiles match your raindrop filter</p>
+          <p class="text-sm text-rain-300/75 mb-5">Try clearing your search or switching back to All Regions.</p>
+          <button id="resetAllFiltersBtn" type="button"
+            class="px-5 py-2.5 rounded-xl bg-rain-300/20 hover:bg-rain-300/30 border border-rain-300/40 text-sm text-white transition">
+            Reset All Filters
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-rain-300/15 bg-ash-950/80 py-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-rain-300/65">
+        <p>&copy; 2026 Ashy Haven &bull; Summer Raindrop Hunting Edition &bull; 100 Most Gorgeous &amp; Talented Men</p>
+        <p>Portraits load from public web sources with live editorial monogram fallbacks.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Detailed Profile Modal -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 bg-ash-950/85 backdrop-blur-md">
+    <div class="glass-panel animate-modal relative w-full max-w-5xl max-h-[94vh] rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-rain-300/25">
+
+      <!-- Modal Top Bar -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-rain-300/15 bg-ash-900/90 shrink-0">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span id="modalRankBadge" class="px-2.5 py-1 rounded-lg bg-dusk-400/20 text-dusk-200 border border-dusk-400/40 text-xs font-semibold tracking-wider shrink-0">#1</span>
+          <span id="modalTopName" class="font-serif text-lg sm:text-xl font-semibold text-white truncate">Name</span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Favorite Button -->
+          <button id="modalFavBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ash-800 hover:bg-ash-700 border border-rain-300/20 text-xs text-rain-100 transition">
+            <svg id="modalFavIcon" class="w-4 h-4 text-dusk-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+            <span id="modalFavLabel" class="hidden sm:inline">Save</span>
+          </button>
+
+          <!-- Close Button -->
+          <button id="closeModalBtn" type="button" aria-label="Close modal"
+            class="p-2 rounded-xl bg-ash-800 hover:bg-ash-700 text-rain-200 hover:text-white border border-rain-300/20 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modalBody" class="overflow-y-auto p-4 sm:p-6 space-y-6 flex-1">
+        <!-- Header Profile Block -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <!-- Portrait Column -->
+          <div class="md:col-span-4 space-y-3">
+            <div class="relative rounded-2xl overflow-hidden border border-rain-300/25 bg-ash-900 aspect-[3/4] shadow-xl">
+              <img id="modalPortrait" alt="Portrait" class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-ash-950/95 via-ash-950/60 to-transparent">
+                <div id="modalRegionPill" class="inline-flex items-center gap-1.5 text-[11px] text-rain-200"></div>
+              </div>
+            </div>
+            <!-- Web Portrait Refresh / Search Helper -->
+            <div class="flex items-center gap-2">
+              <button id="refreshPortraitBtn" type="button"
+                class="flex-1 px-3 py-2 rounded-xl bg-ash-800 hover:bg-ash-700 border border-rain-300/20 text-[11px] font-medium text-rain-100 transition flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Reload Web Portrait</span>
+              </button>
+              <a id="wikiSearchLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="px-3 py-2 rounded-xl bg-rain-300/15 hover:bg-rain-300/25 border border-rain-300/30 text-[11px] font-medium text-rain-100 transition">
+                Web &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Bio & Meta Column -->
+          <div class="md:col-span-8 space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span id="modalProfessionBadge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-rain-300/15 text-rain-100 border border-rain-300/25"></span>
+                <span id="modalOriginBadge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-ash-800 text-rain-200 border border-rain-300/15"></span>
+                <span id="modalBornBadge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-ash-800 text-dusk-200 border border-dusk-400/25"></span>
+              </div>
+              <h2 id="modalFullName" class="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight"></h2>
+              <p id="modalTagline" class="text-sm italic text-dusk-300/90 mt-1"></p>
+            </div>
+
+            <!-- His Bio -->
+            <div class="rounded-2xl p-4 sm:p-5 bg-ash-900/75 border border-rain-300/15">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-rain-300 mb-2">His Bio</h3>
+              <p id="modalBio" class="text-sm text-rain-100/90 leading-relaxed"></p>
+            </div>
+
+            <!-- Notable Works -->
+            <div class="rounded-2xl p-4 sm:p-5 bg-ash-900/75 border border-rain-300/15">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-rain-300 mb-3">Notable Works &amp; Milestones</h3>
+              <div id="modalWorks" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline of His Thoughts (8-Slide Interactive Carousel) -->
+        <div class="rounded-2xl p-4 sm:p-6 bg-gradient-to-br from-ash-900/90 via-ash-800/60 to-ash-900/90 border border-rain-300/20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-dusk-300">Timeline of His Thoughts</h3>
+              <p class="text-[11px] text-rain-300/75">8 curated reflections &amp; turning points &bull; Use arrows or keyboard &larr; / &rarr;</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="thoughtCounter" class="text-xs font-medium text-rain-200 bg-ash-950/60 px-2.5 py-1 rounded-lg border border-rain-300/20">1 / 8</span>
+              <button id="prevThoughtBtn" type="button" aria-label="Previous thought"
+                class="p-2 rounded-xl bg-ash-800 hover:bg-ash-700 border border-rain-300/20 text-white transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button id="nextThoughtBtn" type="button" aria-label="Next thought"
+                class="p-2 rounded-xl bg-ash-800 hover:bg-ash-700 border border-rain-300/20 text-white transition active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Thought Slide -->
+          <div id="thoughtSlideBox" class="rounded-2xl p-5 sm:p-6 bg-ash-950/60 border border-rain-300/15 min-h-[126px] flex flex-col justify-between transition-all">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="thoughtPhaseBadge" class="text-[11px] font-semibold uppercase tracking-widest text-dusk-300"></span>
+              <span id="thoughtStepLabel" class="text-[11px] text-rain-300/65">Chapter 01</span>
+            </div>
+            <blockquote id="thoughtQuote" class="font-serif text-xl sm:text-2xl italic text-white leading-snug"></blockquote>
+          </div>
+
+          <!-- 8 Dot Indicators -->
+          <div id="thoughtDots" class="flex items-center justify-center gap-2 mt-4"></div>
+        </div>
+
+        <!-- 5 Signature Looks Interactive Lookbook -->
+        <div class="rounded-2xl p-4 sm:p-6 bg-ash-900/75 border border-rain-300/15">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-rain-300">5 Signature Looks</h3>
+              <p class="text-[11px] text-rain-300/70">Click any look to inspect the era, palette, and style note</p>
+            </div>
+            <span id="activeLookLabel" class="text-xs text-dusk-200 font-medium">Look 1 of 5</span>
+          </div>
+
+          <!-- 5 Cards Strip -->
+          <div id="looksGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+
+          <!-- Selected Look Inspector -->
+          <div id="lookDetailBox" class="mt-4 rounded-xl p-3.5 bg-ash-950/65 border border-rain-300/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span id="lookDetailTitle" class="text-sm font-semibold text-white"></span>
+              <span id="lookDetailEra" class="ml-2 text-xs text-dusk-300"></span>
+              <p id="lookDetailDesc" class="text-xs text-rain-200/80 mt-1"></p>
+            </div>
+            <div id="lookDetailSwatch" class="w-10 h-10 rounded-xl border border-white/20 shrink-0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Prev/Next Man Navigation -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-t border-rain-300/15 bg-ash-900/95 shrink-0 gap-3">
+        <button id="prevManBtn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ash-800 hover:bg-ash-700 border border-rain-300/20 text-xs sm:text-sm text-rain-100 transition active:scale-95">
+          <span>&larr;</span>
+          <span id="prevManLabel" class="truncate max-w-[130px] sm:max-w-[200px]">Previous</span>
+        </button>
+
+        <span class="hidden sm:inline text-[11px] uppercase tracking-widest text-rain-300/60">Browse All 100 Profiles</span>
+
+        <button id="nextManBtn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ash-800 hover:bg-ash-700 border border-rain-300/20 text-xs sm:text-sm text-rain-100 transition active:scale-95">
+          <span id="nextManLabel" class="truncate max-w-[130px] sm:max-w-[200px]">Next</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-xl bg-ash-800/95 border border-rain-300/30 text-xs font-medium text-white shadow-2xl backdrop-blur-md">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. ANIMATED SUMMER RAINDROPS ON GLASS (Canvas)
+       ===================================================================== */
+    const rainCanvas = document.getElementById('rainCanvas');
+    const rCtx = rainCanvas.getContext('2d');
+    let rainEnabled = true;
+    let raindrops = [];
+    let glassBeads = [];
+
+    function resizeRainCanvas() {
+      rainCanvas.width = window.innerWidth;
+      rainCanvas.height = window.innerHeight;
+      initRainParticles();
+    }
+
+    function initRainParticles() {
+      const count = Math.min(110, Math.floor((rainCanvas.width * rainCanvas.height) / 14000));
+      raindrops = [];
+      for (let i = 0; i < count; i++) {
+        raindrops.push({
+          x: Math.random() * rainCanvas.width,
+          y: Math.random() * rainCanvas.height,
+          len: 12 + Math.random() * 24,
+          speed: 3.2 + Math.random() * 5.2,
+          alpha: 0.08 + Math.random() * 0.18,
+          width: 0.7 + Math.random() * 0.9
+        });
+      }
+
+      const beadCount = Math.min(28, Math.floor(rainCanvas.width / 55));
+      glassBeads = [];
+      for (let i = 0; i < beadCount; i++) {
+        glassBeads.push({
+          x: Math.random() * rainCanvas.width,
+          y: Math.random() * rainCanvas.height,
+          r: 1.5 + Math.random() * 3.2,
+          alpha: 0.1 + Math.random() * 0.2,
+          drift: 0.08 + Math.random() * 0.25
+        });
+      }
+    }
+
+    function drawRain() {
+      if (rainEnabled) {
+        rCtx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+
+        // Falling summer streaks
+        for (const d of raindrops) {
+          rCtx.beginPath();
+          rCtx.moveTo(d.x, d.y);
+          rCtx.lineTo(d.x - d.len * 0.12, d.y + d.len);
+          rCtx.strokeStyle = `rgba(199, 220, 230, ${d.alpha})`;
+          rCtx.lineWidth = d.width;
+          rCtx.lineCap = 'round';
+          rCtx.stroke();
+
+          d.y += d.speed;
+          d.x -= d.speed * 0.12;
+          if (d.y > rainCanvas.height + 30) {
+            d.y = -30;
+            d.x = Math.random() * (rainCanvas.width + 80);
+          }
+        }
+
+        // Slow glass condensation beads
+        for (const b of glassBeads) {
+          const grad = rCtx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, 0.2, b.x, b.y, b.r);
+          grad.addColorStop(0, `rgba(230, 240, 245, ${b.alpha + 0.12})`);
+          grad.addColorStop(1, `rgba(165, 196, 212, 0.01)`);
+          rCtx.beginPath();
+          rCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          rCtx.fillStyle = grad;
+          rCtx.fill();
+
+          b.y += b.drift;
+          if (b.y > rainCanvas.height + 10) {
+            b.y = -10;
+            b.x = Math.random() * rainCanvas.width;
+          }
+        }
+      }
+      requestAnimationFrame(drawRain);
+    }
+
+    window.addEventListener('resize', resizeRainCanvas);
+    resizeRainCanvas();
+    drawRain();
+
+    /* =====================================================================
+       2. EDITORIAL SVG MONOGRAM FALLBACK GENERATOR
+       (Guarantees zero broken images while maintaining the Ashy Haven look)
+       ===================================================================== */
+    const palettePairs = [
+      ['#263238', '#a5c4d4'],
+      ['#2e2a27', '#d4a373'],
+      ['#1f2930', '#8ab0c4'],
+      ['#2a2d32', '#c8b6a6'],
+      ['#222c31', '#95b8c9'],
+      ['#2c2623', '#dfb080'],
+      ['#1d262b', '#a8c6d8'],
+    ];
+
+    function makeInitials(name) {
+      return name
+        .replace(/\(.*?\)/g, '')
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(w => w[0].toUpperCase())
+        .join('');
+    }
+
+    function generateFallbackPortrait(person) {
+      const [bg, accent] = palettePairs[person.rank % palettePairs.length];
+      const initials = makeInitials(person.name);
+      const isDev = person.rank === 7;
+      const ringColor = isDev ? '#d4a373' : accent;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg}"/>
+              <stop offset="100%" stop-color="#14191c"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+              <stop offset="0%" stop-color="${ringColor}" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="${ringColor}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="520" fill="url(#g)"/>
+          <rect width="400" height="520" fill="url(#glow)"/>
+          <!-- Subtle diagonal raindrop lines -->
+          <g stroke="${accent}" stroke-opacity="0.16" stroke-width="1.2">
+            <line x1="70" y1="0" x2="40" y2="180"/>
+            <line x1="180" y1="20" x2="140" y2="260"/>
+            <line x1="330" y1="0" x2="290" y2="220"/>
+            <line x1="370" y1="210" x2="320" y2="480"/>
+            <line x1="95" y1="280" x2="60" y2="490"/>
+          </g>
+          <circle cx="200" cy="215" r="88" fill="none" stroke="${ringColor}" stroke-opacity="0.4" stroke-width="1.5"/>
+          <circle cx="200" cy="215" r="76" fill="rgba(20,25,28,0.45)" stroke="${ringColor}" stroke-opacity="0.22" stroke-width="1"/>
+          <text x="200" y="236" text-anchor="middle" font-family="Georgia, serif" font-size="64" font-weight="600" fill="#e6f0f5" letter-spacing="4">${initials}</text>
+          <text x="200" y="346" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" letter-spacing="4" fill="${ringColor}" opacity="0.9">NO. ${String(person.rank).padStart(2, '0')}</text>
+          <text x="200" y="378" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#e6f0f5" opacity="0.92">${person.name.split('(')[0].trim().slice(0, 22)}</text>
+          <text x="200" y="405" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="#a5c4d4" opacity="0.72">${person.country.toUpperCase()}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function generateLookSVG(look, person, idx) {
+      const swatches = [
+        ['#2c3840', '#a5c4d4'],
+        ['#3a3029', '#d4a373'],
+        ['#1e272d', '#8fb3c4'],
+        ['#2b2d34', '#c9b39b'],
+        ['#222c30', '#b7d0dc']
+      ];
+      const [bg, ac] = swatches[idx % swatches.length];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg}"/>
+              <stop offset="100%" stop-color="#14191c"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="280" fill="url(#lg)"/>
+          <circle cx="120" cy="112" r="52" fill="${ac}" fill-opacity="0.14" stroke="${ac}" stroke-opacity="0.45"/>
+          <text x="120" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#eef5f8">0${idx + 1}</text>
+          <line x1="56" y1="190" x2="184" y2="190" stroke="${ac}" stroke-opacity="0.35"/>
+          <text x="120" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" letter-spacing="2" fill="${ac}">${(look.era || 'ERA').toUpperCase().slice(0, 14)}</text>
+          <text x="120" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#e6f0f5">${look.title.slice(0, 18)}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    /* =====================================================================
+       3. CURATED 100 MEN DATASET (ALL REGIONS, #7 IS DEV)
+       ===================================================================== */
+    const wikiImages = {
+      1: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Henry_Cavill_by_Gage_Skidmore_2.jpg/440px-Henry_Cavill_by_Gage_Skidmore_2.jpg",
+      2: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Kim_Tae-hyung_at_a_Tiffany_%26_Co._event_in_2023.jpg/440px-Kim_Tae-hyung_at_a_Tiffany_%26_Co._event_in_2023.jpg",
+      3: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Timoth%C3%A9e_Chalamet_at_Berlinale_2024.jpg/440px-Timoth%C3%A9e_Chalamet_at_Berlinale_2024.jpg",
+      4: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Hrithik_Roshan_in_2023.jpg/440px-Hrithik_Roshan_in_2023.jpg",
+      5: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Jungkook_at_a_Calvin_Klein_event_in_2023.jpg/440px-Jungkook_at_a_Calvin_Klein_event_in_2023.jpg",
+      6: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Chris_Evans_at_the_2020_Oscars.jpg/440px-Chris_Evans_at_the_2020_Oscars.jpg",
+      7: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Dev_Adhikari_in_2022.jpg/440px-Dev_Adhikari_in_2022.jpg",
+      8: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg/440px-Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro.jpg",
+      9: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Michael_B._Jordan_by_Gage_Skidmore_3.jpg/440px-Michael_B._Jordan_by_Gage_Skidmore_3.jpg",
+      10: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Cristiano_Ronaldo_2018.jpg/440px-Cristiano_Ronaldo_2018.jpg",
+      11: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/440px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+      12: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Chris_Hemsworth_by_Gage_Skidmore_2_%28cropped%29.jpg/440px-Chris_Hemsworth_by_Gage_Skidmore_2_%28cropped%29.jpg",
+      14: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Zayn_Malik_2015.jpg/440px-Zayn_Malik_2015.jpg",
+      16: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Idris_Elba_by_Gage_Skidmore.jpg/440px-Idris_Elba_by_Gage_Skidmore.jpg",
+      19: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Prabhas_by_Gage_Skidmore.jpg/440px-Prabhas_by_Gage_Skidmore.jpg",
+      22: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Brad_Pitt_2019_by_Glenn_Francis.jpg/440px-Brad_Pitt_2019_by_Glenn_Francis.jpg",
+      23: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Leonardo_DiCaprio_2014.jpg/440px-Leonardo_DiCaprio_2014.jpg",
+      24: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Tom_Cruise_by_Gage_Skidmore_2.jpg/440px-Tom_Cruise_by_Gage_Skidmore_2.jpg",
+      25: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Robert_Pattinson_Premiere_of_The_Lost_City_of_Z_at_Berlinale_2017.jpg/440px-Robert_Pattinson_Premiere_of_The_Lost_City_of_Z_at_Berlinale_2017.jpg",
+      26: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Ryan_Gosling_in_2023.jpg/440px-Ryan_Gosling_in_2023.jpg",
+      30: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Keanu_Reeves_at_TIFF_2024.jpg/440px-Keanu_Reeves_at_TIFF_2024.jpg",
+      31: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Cillian_Murphy_at_Berlinale_2024.jpg/440px-Cillian_Murphy_at_Berlinale_2024.jpg",
+      38: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ranbir_Kapoor_promoting_Brahmastra.jpg/440px-Ranbir_Kapoor_promoting_Brahmastra.jpg",
+      40: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Salman_Khan_at_the_launch_of_Bigg_Boss_16.jpg/440px-Salman_Khan_at_the_launch_of_Bigg_Boss_16.jpg",
+      42: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Allu_Arjun_at_69th_National_Film_Awards.jpg/440px-Allu_Arjun_at_69th_National_Film_Awards.jpg",
+      52: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Lewis_Hamilton_2022_S%C3%A3o_Paulo_Grand_Prix_%2852498120773%29_%28cropped%29.jpg/440px-Lewis_Hamilton_2022_S%C3%A3o_Paulo_Grand_Prix_%2852498120773%29_%28cropped%29.jpg",
+      55: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Kylian_Mbapp%C3%A9_2018.jpg/440px-Kylian_Mbapp%C3%A9_2018.jpg",
+      60: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Virat_Kohli_in_New_Delhi_in_December_2018.jpg/440px-Virat_Kohli_in_New_Delhi_in_December_2018.jpg",
+      68: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/David_Beckham_2019.jpg/440px-David_Beckham_2019.jpg",
+      73: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/The_Weeknd_Portrait_by_Brian_Ziff.jpg/440px-The_Weeknd_Portrait_by_Brian_Ziff.jpg",
+      75: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Hugh_Jackman_by_Gage_Skidmore_3.jpg/440px-Hugh_Jackman_by_Gage_Skidmore_3.jpg"
+    };
+
+    // Compact seed array for all 100 men: [rank, name, country, flag, region, profession, born, works]
+    const rawSeed = [
+      [1, "Henry Cavill", "United Kingdom", "🇬🇧", "Europe", "Actor", "1983 • Jersey", ["The Witcher", "Man of Steel", "Mission: Impossible – Fallout", "Enola Holmes"]],
+      [2, "Kim Taehyung (V)", "South Korea", "🇰🇷", "East Asia", "Musician", "1995 • Daegu", ["Layover", "Singularity", "Christmas Tree", "BTS Anthology"]],
+      [3, "Timothée Chalamet", "United States / France", "🇺🇸", "Hollywood/North America", "Actor", "1995 • New York", ["Dune: Part Two", "Call Me by Your Name", "Wonka", "Little Women"]],
+      [4, "Hrithik Roshan", "India", "🇮🇳", "South Asia", "Actor", "1974 • Mumbai", ["War", "Jodhaa Akbar", "Zindagi Na Milegi Dobara", "Fighter"]],
+      [5, "Jeon Jungkook", "South Korea", "🇰🇷", "East Asia", "Musician", "1997 • Busan", ["Golden", "Seven", "Standing Next to You", "Euphoria"]],
+      [6, "Chris Evans", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1981 • Boston", ["Avengers: Endgame", "Knives Out", "Snowpiercer", "Defending Jacob"]],
+      [7, "Dev (Deepak Adhikari)", "India (West Bengal)", "🇮🇳", "South Asia", "Actor", "Dec 25, 1982 • Keshpur, West Bengal", ["Chander Pahar", "Challenge", "Paglu", "Khokababu", "Golondaaj", "Tonic", "Projapati", "Bagha Jatin", "Pradhan", "Tekka", "Khadaan", "Dhumketu"]],
+      [8, "Shah Rukh Khan", "India", "🇮🇳", "South Asia", "Actor", "1965 • New Delhi", ["Jawan", "Pathaan", "Dilwale Dulhania Le Jayenge", "Swades"]],
+      [9, "Michael B. Jordan", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1987 • Santa Ana", ["Creed III", "Black Panther", "Fruitvale Station", "Just Mercy"]],
+      [10, "Cristiano Ronaldo", "Portugal", "🇵🇹", "Europe", "Athlete", "1985 • Madeira", ["5× Ballon d'Or", "5× UEFA Champions League", "Euro 2016 Champion", "900+ Career Goals"]],
+      [11, "Lionel Messi", "Argentina", "🇦🇷", "Latin America", "Athlete", "1987 • Rosario", ["2022 FIFA World Cup", "8× Ballon d'Or", "Copa América", "4× Champions League"]],
+      [12, "Chris Hemsworth", "Australia", "🇦🇺", "Oceania", "Actor", "1983 • Melbourne", ["Thor: Ragnarok", "Extraction", "Rush", "Furiosa"]],
+      [13, "Cha Eun-woo", "South Korea", "🇰🇷", "East Asia", "Actor", "1997 • Gunpo", ["True Beauty", "My ID Is Gangnam Beauty", "Island", "Entity"]],
+      [14, "Zayn Malik", "United Kingdom", "🇬🇧", "Europe", "Musician", "1993 • Bradford", ["Mind of Mine", "Pillowtalk", "Dusk Till Dawn", "Room Under the Stairs"]],
+      [15, "Can Yaman", "Turkey", "🇹🇷", "Middle East & Africa", "Actor", "1989 • Istanbul", ["Erkenci Kuş", "Bay Yanlış", "Viola come il mare", "Sandokan"]],
+      [16, "Idris Elba", "United Kingdom", "🇬🇧", "Europe", "Actor", "1972 • London", ["Luther", "The Wire", "Beasts of No Nation", "Mandela"]],
+      [17, "Xiao Zhan", "China", "🇨🇳", "East Asia", "Actor", "1991 • Chongqing", ["The Untamed", "The Longest Promise", "The Youth Memories", "Ace Troops"]],
+      [18, "Pedro Pascal", "Chile / United States", "🇨🇱", "Latin America", "Actor", "1975 • Santiago", ["The Last of Us", "The Mandalorian", "Narcos", "Gladiator II"]],
+      [19, "Prabhas", "India", "🇮🇳", "South Asia", "Actor", "1979 • Chennai", ["Baahubali 2", "Salaar", "Kalki 2898 AD", "Mirchi"]],
+      [20, "Fawad Khan", "Pakistan", "🇵🇰", "South Asia", "Actor", "1981 • Karachi", ["Humsafar", "Zindagi Gulzar Hai", "Kapoor & Sons", "The Legend of Maula Jatt"]],
+      [21, "Park Seo-joon", "South Korea", "🇰🇷", "East Asia", "Actor", "1988 • Seoul", ["Itaewon Class", "What's Wrong with Secretary Kim", "Parasite", "Gyeongseong Creature"]],
+      [22, "Brad Pitt", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1963 • Shawnee", ["Fight Club", "Once Upon a Time in Hollywood", "Se7en", "Bullet Train"]],
+      [23, "Leonardo DiCaprio", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1974 • Los Angeles", ["The Revenant", "Inception", "Titanic", "Killers of the Flower Moon"]],
+      [24, "Tom Cruise", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1962 • Syracuse", ["Top Gun: Maverick", "Mission: Impossible", "Jerry Maguire", "Edge of Tomorrow"]],
+      [25, "Robert Pattinson", "United Kingdom", "🇬🇧", "Europe", "Actor", "1986 • London", ["The Batman", "Tenet", "The Lighthouse", "Good Time"]],
+      [26, "Ryan Gosling", "Canada", "🇨🇦", "Hollywood/North America", "Actor", "1980 • London, ON", ["La La Land", "Drive", "Blade Runner 2049", "Barbie"]],
+      [27, "Jake Gyllenhaal", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1980 • Los Angeles", ["Nightcrawler", "Prisoners", "Zodiac", "Brokeback Mountain"]],
+      [28, "Austin Butler", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1991 • Anaheim", ["Elvis", "Dune: Part Two", "The Bikeriders", "Masters of the Air"]],
+      [29, "Jacob Elordi", "Australia", "🇦🇺", "Oceania", "Actor", "1997 • Brisbane", ["Euphoria", "Saltburn", "Priscilla", "The Kissing Booth"]],
+      [30, "Keanu Reeves", "Canada", "🇨🇦", "Hollywood/North America", "Actor", "1964 • Beirut", ["John Wick", "The Matrix", "Speed", "Point Break"]],
+      [31, "Cillian Murphy", "Ireland", "🇮🇪", "Europe", "Actor", "1976 • Douglas", ["Oppenheimer", "Peaky Blinders", "Inception", "28 Days Later"]],
+      [32, "Michele Morrone", "Italy", "🇮🇹", "Europe", "Actor", "1990 • Bitonto", ["365 Days", "Subservience", "Dark Room", "Medici"]],
+      [33, "Mario Casas", "Spain", "🇪🇸", "Europe", "Actor", "1986 • A Coruña", ["The Invisible Guest", "Three Steps Above Heaven", "The Innocent", "Cross the Line"]],
+      [34, "Aaron Taylor-Johnson", "United Kingdom", "🇬🇧", "Europe", "Actor", "1990 • High Wycombe", ["Bullet Train", "Nocturnal Animals", "Kick-Ass", "The Fall Guy"]],
+      [35, "Regé-Jean Page", "United Kingdom / Zimbabwe", "🇬🇧", "Europe", "Actor", "1988 • London", ["Bridgerton", "Dungeons & Dragons", "The Gray Man", "Roots"]],
+      [36, "Park Jimin", "South Korea", "🇰🇷", "East Asia", "Musician", "1995 • Busan", ["FACE", "MUSE", "Like Crazy", "Who"]],
+      [37, "Hyunjin (Stray Kids)", "South Korea", "🇰🇷", "East Asia", "Musician", "2000 • Seoul", ["5-STAR", "ROCK-STAR", "Maniac", "God's Menu"]],
+      [38, "Ranbir Kapoor", "India", "🇮🇳", "South Asia", "Actor", "1982 • Mumbai", ["Rockstar", "Barfi!", "Sanju", "Animal"]],
+      [39, "Ranveer Singh", "India", "🇮🇳", "South Asia", "Actor", "1985 • Mumbai", ["Bajirao Mastani", "Padmaavat", "Gully Boy", "Rocky Aur Rani"]],
+      [40, "Salman Khan", "India", "🇮🇳", "South Asia", "Actor", "1965 • Indore", ["Bajrangi Bhaijaan", "Sultan", "Tiger 3", "Hum Aapke Hain Koun"]],
+      [41, "Yash", "India", "🇮🇳", "South Asia", "Actor", "1986 • Bhuvanahalli", ["K.G.F: Chapter 1", "K.G.F: Chapter 2", "Googly", "Mr. and Mrs. Ramachari"]],
+      [42, "Allu Arjun", "India", "🇮🇳", "South Asia", "Actor", "1982 • Chennai", ["Pushpa: The Rise", "Pushpa 2", "Ala Vaikunthapurramuloo", "Race Gurram"]],
+      [43, "Ram Charan", "India", "🇮🇳", "South Asia", "Actor", "1985 • Chennai", ["RRR", "Rangasthalam", "Magadheera", "Dhruva"]],
+      [44, "Mahesh Babu", "India", "🇮🇳", "South Asia", "Actor", "1975 • Chennai", ["Pokiri", "Athadu", "Bharat Ane Nenu", "Guntur Kaaram"]],
+      [45, "Sidharth Malhotra", "India", "🇮🇳", "South Asia", "Actor", "1985 • New Delhi", ["Shershaah", "Ek Villain", "Kapoor & Sons", "Student of the Year"]],
+      [46, "Vicky Kaushal", "India", "🇮🇳", "South Asia", "Actor", "1988 • Mumbai", ["Sam Bahadur", "Uri: The Surgical Strike", "Sardar Udham", "Masaan"]],
+      [47, "Prosenjit Chatterjee", "India (West Bengal)", "🇮🇳", "South Asia", "Actor", "1962 • Kolkata", ["Autograph", "Moner Manush", "Jaatishwar", "22shey Srabon"]],
+      [48, "Shakib Khan", "Bangladesh", "🇧🇩", "South Asia", "Actor", "1979 • Narayanganj", ["Priyotoma", "Toofan", "Shikari", "Nabab"]],
+      [49, "Afran Nisho", "Bangladesh", "🇧🇩", "South Asia", "Actor", "1980 • Tangail", ["Surongo", "Syndicate", "Kaiser", "Punorjonmo"]],
+      [50, "Tahir Raj Bhasin", "India", "🇮🇳", "South Asia", "Actor", "1987 • New Delhi", ["Mardaani", "Chhichhore", "Looop Lapeta", "Yeh Kaali Kaali Ankhein"]],
+      [51, "Jude Bellingham", "United Kingdom", "🇬🇧", "Europe", "Athlete", "2003 • Stourbridge", ["La Liga Champion", "Champions League Winner", "Golden Boy", "Real Madrid #5"]],
+      [52, "Lewis Hamilton", "United Kingdom", "🇬🇧", "Europe", "Athlete", "1985 • Stevenage", ["7× Formula 1 World Champion", "105+ Grand Prix Wins", "Fashion Icon", "Mission 44"]],
+      [53, "Charles Leclerc", "Monaco", "🇲🇨", "Europe", "Athlete", "1997 • Monte Carlo", ["Monaco Grand Prix Winner", "Scuderia Ferrari Driver", "Italian GP Winner", "Piano Composer"]],
+      [54, "Carlos Sainz", "Spain", "🇪🇸", "Europe", "Athlete", "1994 • Madrid", ["F1 Race Winner", "British GP Winner", "Australian GP Winner", "Smooth Operator"]],
+      [55, "Kylian Mbappé", "France", "🇫🇷", "Europe", "Athlete", "1998 • Paris", ["2018 World Cup Winner", "World Cup Golden Boot", "Ligue 1 Top Scorer", "Real Madrid Star"]],
+      [56, "Neymar Jr.", "Brazil", "🇧🇷", "Latin America", "Athlete", "1992 • Mogi das Cruzes", ["Olympic Gold Medalist", "Champions League Winner", "Copa Libertadores", "Brazil Top Scorer"]],
+      [57, "Son Heung-min", "South Korea", "🇰🇷", "East Asia", "Athlete", "1992 • Chuncheon", ["Premier League Golden Boot", "Puskás Award", "Asian Games Gold", "Spurs Captain"]],
+      [58, "Shohei Ohtani", "Japan", "🇯🇵", "East Asia", "Athlete", "1994 • Oshu", ["3× MLB MVP", "50-50 Club", "World Series Champion", "WBC MVP"]],
+      [59, "Neeraj Chopra", "India", "🇮🇳", "South Asia", "Athlete", "1997 • Khandra", ["Olympic Gold Medalist", "Olympic Silver Medalist", "World Champion", "Diamond League"]],
+      [60, "Virat Kohli", "India", "🇮🇳", "South Asia", "Athlete", "1988 • New Delhi", ["2024 T20 World Cup", "2011 ODI World Cup", "50 ODI Centuries", "ICC Cricketer of the Decade"]],
+      [61, "Babar Azam", "Pakistan", "🇵🇰", "South Asia", "Athlete", "1994 • Lahore", ["No. 1 ODI Batter", "ICC ODI Cricketer of the Year", "Pakistan Captain", "PSL Champion"]],
+      [62, "Achraf Hakimi", "Morocco", "🇲🇦", "Middle East & Africa", "Athlete", "1998 • Madrid", ["2022 World Cup Semifinalist", "Ligue 1 Champion", "Serie A Champion", "Champions League"]],
+      [63, "Mohamed Salah", "Egypt", "🇪🇬", "Middle East & Africa", "Athlete", "1992 • Nagrig", ["Premier League Champion", "Champions League Winner", "3× Golden Boot", "African Player of the Year"]],
+      [64, "Sadio Mané", "Senegal", "🇸🇳", "Middle East & Africa", "Athlete", "1992 • Bambali", ["AFCON Champion", "Champions League Winner", "Premier League Champion", "Philanthropist"]],
+      [65, "Trevante Rhodes", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1990 • Ponchatoula", ["Moonlight", "Bird Box", "Mike", "Mea Culpa"]],
+      [66, "Damson Idris", "United Kingdom / Nigeria", "🇬🇧", "Europe", "Actor", "1991 • London", ["Snowfall", "F1 Film", "Swarm", "Outside the Wire"]],
+      [67, "Kofi Siriboe", "United States / Ghana", "🇺🇸", "Hollywood/North America", "Actor", "1994 • Los Angeles", ["Queen Sugar", "Girls Trip", "Kicks", "Really Love"]],
+      [68, "David Beckham", "United Kingdom", "🇬🇧", "Europe", "Athlete", "1975 • London", ["Treble Winner 1999", "6× Premier League", "Inter Miami Co-Owner", "Global Style Icon"]],
+      [69, "Zac Efron", "United States", "🇺🇸", "Hollywood/North America", "Actor", "1987 • San Luis Obispo", ["The Iron Claw", "The Greatest Showman", "Neighbors", "High School Musical"]],
+      [70, "Maluma", "Colombia", "🇨🇴", "Latin America", "Musician", "1994 • Medellín", ["Papi Juancho", "Felices los 4", "Hawái", "Don Juan"]],
+      [71, "Bad Bunny", "Puerto Rico", "🇵🇷", "Latin America", "Musician", "1994 • Vega Baja", ["Un Verano Sin Ti", "YHLQMDLG", "Nadie Sabe", "Grammy Winner"]],
+      [72, "Ricky Martin", "Puerto Rico", "🇵🇷", "Latin America", "Musician", "1971 • San Juan", ["Livin' la Vida Loca", "The Cup of Life", "Palm Royale", "Grammy Winner"]],
+      [73, "The Weeknd (Abel Tesfaye)", "Canada", "🇨🇦", "Hollywood/North America", "Musician", "1990 • Toronto", ["After Hours", "Blinding Lights", "Starboy", "Dawn FM"]],
+      [74, "Harry Styles", "United Kingdom", "🇬🇧", "Europe", "Musician", "1994 • Redditch", ["Harry's House", "Fine Line", "As It Was", "Dunkirk"]],
+      [75, "Hugh Jackman", "Australia", "🇦🇺", "Oceania", "Actor", "1968 • Sydney", ["Logan", "Deadpool & Wolverine", "The Prestige", "Les Misérables"]],
+      [76, "Liam Hemsworth", "Australia", "🇦🇺", "Oceania", "Actor", "1990 • Melbourne", ["The Hunger Games", "The Witcher S4", "Isn't It Romantic", "Land of Bad"]],
+      [77, "Dacre Montgomery", "Australia", "🇦🇺", "Oceania", "Actor", "1994 • Perth", ["Stranger Things", "Elvis", "Power Rangers", "The Broken Hearts Gallery"]],
+      [78, "Kento Yamazaki", "Japan", "🇯🇵", "East Asia", "Actor", "1994 • Tokyo", ["Alice in Borderland", "Kingdom", "Golden Kamuy", "Good Doctor"]],
+      [79, "Takeru Satoh", "Japan", "🇯🇵", "East Asia", "Actor", "1989 • Saitama", ["Rurouni Kenshin", "First Love", "An Incurable Case of Love", "Ajin"]],
+      [80, "Wang Yibo", "China", "🇨🇳", "East Asia", "Actor", "1997 • Luoyang", ["The Untamed", "Hidden Blade", "Born to Fly", "Street Dance of China"]],
+      [81, "Yang Yang", "China", "🇨🇳", "East Asia", "Actor", "1991 • Shanghai", ["You Are My Glory", "Love O2O", "Who Rules the World", "Fireworks of My Heart"]],
+      [82, "Lee Min-ho", "South Korea", "🇰🇷", "East Asia", "Actor", "1987 • Seoul", ["Pachinko", "The King: Eternal Monarch", "The Heirs", "Boys Over Flowers"]],
+      [83, "Gong Yoo", "South Korea", "🇰🇷", "East Asia", "Actor", "1979 • Busan", ["Train to Busan", "Goblin", "Squid Game", "The Silent Sea"]],
+      [84, "Song Kang", "South Korea", "🇰🇷", "East Asia", "Actor", "1994 • Suwon", ["Sweet Home", "My Demon", "Nevertheless", "Navillera"]],
+      [85, "Rowoon", "South Korea", "🇰🇷", "East Asia", "Actor", "1996 • Seoul", ["The King's Affection", "Destined with You", "Extraordinary You", "The Matchmakers"]],
+      [86, "Bright Vachirawit", "Thailand", "🇹🇭", "East Asia", "Actor", "1997 • Nakhon Pathom", ["2gether", "F4 Thailand", "Astrophile", "Congrats My Ex!"]],
+      [87, "Win Metawin", "Thailand", "🇹🇭", "East Asia", "Actor", "1999 • Bangkok", ["F4 Thailand", "2gether", "Enigma", "Under Parallel Skies"]],
+      [88, "Kıvanç Tatlıtuğ", "Turkey", "🇹🇷", "Middle East & Africa", "Actor", "1983 • Adana", ["Aşk-ı Memnu", "Kuzey Güney", "Aile", "Last Call for Istanbul"]],
+      [89, "Burak Özçivit", "Turkey", "🇹🇷", "Middle East & Africa", "Actor", "1984 • Istanbul", ["Kuruluş: Osman", "Kara Sevda", "Çalıkuşu", "Muhteşem Yüzyıl"]],
+      [90, "Amr Diab", "Egypt", "🇪🇬", "Middle East & Africa", "Musician", "1961 • Port Said", ["Tamally Maak", "Nour El Ain", "7× World Music Awards", "El Alem Allah"]],
+      [91, "Burna Boy", "Nigeria", "🇳🇬", "Middle East & Africa", "Musician", "1991 • Port Harcourt", ["Twice as Tall", "Love, Damini", "Last Last", "Grammy Winner"]],
+      [92, "Lucky Blue Smith", "United States", "🇺🇸", "Hollywood/North America", "Model", "1998 • Spanish Fork", ["Tom Ford Campaigns", "Prada Runway", "Vogue Paris", "The Atomics"]],
+      [93, "Francisco Lachowski", "Brazil", "🇧🇷", "Latin America", "Model", "1991 • Curitiba", ["Dior Homme", "Gucci Campaigns", "GQ Brazil", "Versace Runway"]],
+      [94, "Toni Mahfud", "Germany / Syria", "🇩🇪", "Europe", "Model", "1994 • Hamburg", ["Visual Artist", "Boss Campaigns", "GQ Style", "Creative Director"]],
+      [95, "Mariano Di Vaio", "Italy", "🇮🇹", "Europe", "Model", "1989 • Assisi", ["Nohow Founder", "Dolce & Gabbana", "Forbes 30 Under 30", "Menswear Icon"]],
+      [96, "Sean O'Pry", "United States", "🇺🇸", "Hollywood/North America", "Model", "1989 • Kennesaw", ["Calvin Klein", "Blank Space Video", "Ralph Lauren", "Vogue Hommes"]],
+      [97, "Jon Kortajarena", "Spain", "🇪🇸", "Europe", "Model", "1985 • Bilbao", ["A Single Man", "Tom Ford Muse", "Balmain", "High Seas"]],
+      [98, "David Gandy", "United Kingdom", "🇬🇧", "Europe", "Model", "1980 • Billericay", ["D&G Light Blue", "Wellwear Founder", "Savile Row Ambassador", "GQ Icon"]],
+      [99, "Luka Sabbat", "United States / France", "🇺🇸", "Hollywood/North America", "Model", "1997 • New York", ["Grown-ish", "Paris Fashion Week", "Dior", "Creative Stylist"]],
+      [100, "Taeyong (NCT)", "South Korea", "🇰🇷", "East Asia", "Musician", "1995 • Seoul", ["SHALALA", "TAP", "NCT 127", "Loewe Global Ambassador"]]
+    ];
+
+    /* Special authentic rich profile for #7 Dev (Deepak Adhikari) */
+    const devProfileOverrides = {
+      tagline: "Tollywood's Rain-Kissed Megastar • Actor, Producer, Writer, Director & Visionary",
+      bio: "Born Deepak Adhikari on December 25, 1982 in Mahisha, Keshpur (West Bengal), Dev grew up between rural Bengal and Mumbai before conquering the Bengali film industry (Tollywood). Starting with massive commercial blockbusters like Challenge, Paglu, and Khokababu, he fearlessly reinvented himself as a powerhouse actor and producer through landmark films like Chander Pahar, Golondaaj, Tonic, Projapati, Bagha Jatin, Pradhan, Tekka, Khadaan, and Dhumketu—bridging mass entertainment with deeply rooted Bengali storytelling.",
+      thoughts: [
+        { phase: "Roots in Keshpur", quote: "My village taught me warmth, humility, and how to dream under an open monsoon sky." },
+        { phase: "First Break", quote: "When I stepped onto a Kolkata film set, I carried the hopes of a boy who refused to settle for ordinary." },
+        { phase: "Commercial Reign", quote: "Making people smile after a hard week is the purest superpower cinema can ever offer." },
+        { phase: "Chander Pahar", quote: "Leaving my comfort zone for the African wilderness reminded me that great stories demand real courage." },
+        { phase: "Becoming a Producer", quote: "I wanted to build a haven where new directors, technicians, and Bengali cinema could aim globally." },
+        { phase: "Emotional Evolution", quote: "With Tonic and Projapati, I realized the strongest heroes are the ones who simply love their families deeply." },
+        { phase: "Honoring Legacy", quote: "Portraying icons like Bagha Jatin isn't just acting—it's carrying the heartbeat of Bengal's history." },
+        { phase: "The Road Ahead", quote: "Between Khadaan, Tekka, and Dhumketu, every raindrop feels like a new beginning for our industry." }
+      ],
+      looks: [
+        { title: "Monsoon Street Icon", era: "Paglu / Challenge", desc: "Effortless layered denim, sunlit windblown hair, and youthful Tollywood energy.", swatch: "#5a8399" },
+        { title: "African Explorer", era: "Chander Pahar", desc: "Rugged khaki field jacket, weathered canvas satchel, and raw adventurous grit.", swatch: "#b88554" },
+        { title: "Vintage Footballer", era: "Golondaaj", desc: "Classic heritage stripes, period grooming, and commanding early-1900s poise.", swatch: "#354048" },
+        { title: "Sharp Noir Producer", era: "Tekka / Red Carpet", desc: "Tailored ash-slate blazer over crisp monochrome turtleneck with quiet charisma.", swatch: "#283036" },
+        { title: "Mass Action Titan", era: "Khadaan / Bagha Jatin", desc: "Structured beard, dark earthy tones, and intense screen presence built for big screens.", swatch: "#d4a373" }
+      ]
+    };
+
+    function buildThoughtsForPerson(name, profession, country, works) {
+      const firstWork = works[0] || "early breakthroughs";
+      const secondWork = works[1] || "defining collaborations";
+      const thirdWork = works[2] || "global milestones";
+      return [
+        { phase: "Early Sparks", quote: `Growing up in ${country.split('/')[0].trim()}, I learned to listen closely to the rhythm of people and places.` },
+        { phase: "Finding Craft", quote: `Talent only opens the door; discipline and quiet curiosity keep you inside the room.` },
+        { phase: "Breakthrough Era", quote: `Working on ${firstWork} changed how the world saw me—and how I dared to see myself.` },
+        { phase: "Creative Risk", quote: `Comfort is the enemy of art. With ${secondWork}, I chose vulnerability over perfection.` },
+        { phase: "Quiet Reflections", quote: `Like summer rain against glass, fame looks loud from outside, yet real clarity happens in silence.` },
+        { phase: "Global Connection", quote: `Art and sport speak a language beyond borders; every fan's smile is a shared victory.` },
+        { phase: "Evolution & Depth", quote: `${thirdWork} taught me that longevity comes from honoring your roots while staying fearless.` },
+        { phase: "Next Horizon", quote: `I'm still chasing the feeling of doing something completely honest for the very first time.` }
+      ];
+    }
+
+    function buildLooksForPerson(name, profession) {
+      return [
+        { title: "Rainy Dusk Tailoring", era: "Red Carpet", desc: "Structured ash-charcoal suit with silver cuff accents and effortless modern silhouette.", swatch: "#354048" },
+        { title: "Off-Duty Minimalist", era: "Street Style", desc: "Relaxed monochrome knitwear, clean lines, and understated summer-mist elegance.", swatch: "#5a8399" },
+        { title: "Signature Classic", era: "Breakthrough", desc: "Timeless crisp collar styling that first captured global editorial attention.", swatch: "#a5c4d4" },
+        { title: "Golden Hour Editorial", era: "Magazine Cover", desc: "Warm dusk earth tones, textured linen layering, and soft natural lighting.", swatch: "#d4a373" },
+        { title: "Iconic Era", era: "Current Form", desc: "Refined grooming and bold confidence defining his latest creative chapter.", swatch: "#1e2428" }
+      ];
+    }
+
+    const people = rawSeed.map(([rank, name, country, flag, region, profession, born, works]) => {
+      const isDev = rank === 7;
+      const base = {
+        rank,
+        name,
+        country,
+        flag,
+        region,
+        profession,
+        born,
+        works,
+        image: wikiImages[rank] || null,
+        tagline: isDev
+          ? devProfileOverrides.tagline
+          : `Celebrated ${profession.toLowerCase()} & global style icon representing ${country}.`,
+        bio: isDev
+          ? devProfileOverrides.bio
+          : `${name} stands among the most admired and accomplished figures from ${country}. Celebrated worldwide as a magnetic ${profession.toLowerCase()}, his work across ${works.slice(0, 3).join(', ')} blends remarkable craft, unmistakable presence, and lasting cultural impact.`,
+        thoughts: isDev ? devProfileOverrides.thoughts : buildThoughtsForPerson(name, profession, country, works),
+        looks: isDev ? devProfileOverrides.looks : buildLooksForPerson(name, profession)
+      };
+      base.fallback = generateFallbackPortrait(base);
+      return base;
+    });
+
+    /* =====================================================================
+       4. STATE & LOCALSTORAGE (Favorites)
+       ===================================================================== */
+    const REGIONS = [
+      'All',
+      'South Asia',
+      'Hollywood/North America',
+      'Europe',
+      'East Asia',
+      'Latin America',
+      'Middle East & Africa',
+      'Oceania'
+    ];
+
+    let activeRegion = 'All';
+    let activeProfession = 'All';
+    let searchQuery = '';
+    let showFavsOnly = false;
+    let favorites = new Set();
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('ashyHavenFavs') || '[]');
+      if (Array.isArray(saved)) favorites = new Set(saved);
+    } catch (_) {}
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem('ashyHavenFavs', JSON.stringify(Array.from(favorites)));
+      } catch (_) {}
+      document.getElementById('favCountBadge').textContent = favorites.size;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-3');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    /* =====================================================================
+       5. RENDER HERO #7 DEV THUMB, REGION CHIPS & 100 CARDS
+       ===================================================================== */
+    const devObj = people.find(p => p.rank === 7);
+    const heroDevThumb = document.getElementById('heroDevThumb');
+    heroDevThumb.src = devObj.image || devObj.fallback;
+    heroDevThumb.onerror = () => { heroDevThumb.src = devObj.fallback; };
+
+    function renderRegionChips() {
+      const container = document.getElementById('regionChips');
+      container.innerHTML = '';
+      REGIONS.forEach(region => {
+        const isActive = region === activeRegion;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition active:scale-95 border ${
+          isActive
+            ? 'bg-rain-300/25 text-white border-rain-300/50 shadow-sm'
+            : 'bg-ash-900/70 text-rain-200/80 border-rain-300/15 hover:bg-ash-800 hover:text-white'
+        }`;
+        btn.textContent = region === 'All' ? 'All Regions (100)' : region;
+        btn.addEventListener('click', () => {
+          activeRegion = region;
+          renderRegionChips();
+          renderCards();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function getFilteredPeople() {
+      const q = searchQuery.trim().toLowerCase();
+      return people.filter(p => {
+        if (showFavsOnly && !favorites.has(p.rank)) return false;
+        if (activeRegion !== 'All' && p.region !== activeRegion) return false;
+        if (activeProfession !== 'All' && p.profession !== activeProfession) return false;
+        if (q) {
+          const hay = `#${p.rank} ${p.rank} ${p.name} ${p.country} ${p.region} ${p.profession} ${p.works.join(' ')}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+      const list = getFilteredPeople();
+      document.getElementById('visibleCount').textContent = list.length;
+
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const frag = document.createDocumentFragment();
+      list.forEach(p => {
+        const isDev = p.rank === 7;
+        const isFav = favorites.has(p.rank);
+
+        const card = document.createElement('article');
+        card.id = `card-rank-${p.rank}`;
+        card.className = `glass-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group ${isDev ? 'dev-spotlight-card' : ''}`;
+        card.setAttribute('tabindex', '0');
+
+        card.innerHTML = `
+          <div class="portrait-wrap relative aspect-[3/4] w-full overflow-hidden bg-ash-900">
+            <img src="${p.image || p.fallback}" alt="${p.name}" loading="lazy"
+                 class="portrait-img w-full h-full object-cover object-top" />
+            <!-- Rank Badge -->
+            <div class="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
+              <span class="px-2 py-1 rounded-lg text-[11px] font-semibold tracking-wider backdrop-blur-md border ${
+                isDev
+                  ? 'bg-dusk-400/90 text-ash-950 border-dusk-200/80'
+                  : 'bg-ash-950/75 text-rain-100 border-rain-300/25'
+              }">#${p.rank}</span>
+              ${isDev ? '<span class="px-2 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider bg-ash-950/80 text-dusk-200 border border-dusk-400/40 backdrop-blur-md">Spotlight</span>' : ''}
+            </div>
+
+            <!-- Favorite Heart -->
+            <button type="button" data-fav-rank="${p.rank}" aria-label="Save ${p.name}"
+              class="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-ash-950/65 hover:bg-ash-900 border border-rain-300/20 backdrop-blur-md transition active:scale-90">
+              <svg class="w-4 h-4 ${isFav ? 'text-dusk-400 fill-dusk-400' : 'text-rain-200'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+              </svg>
+            </button>
+
+            <!-- Bottom Overlay Info -->
+            <div class="absolute inset-x-0 bottom-0 z-10 p-3.5">
+              <div class="text-[11px] text-rain-200/90 flex items-center gap-1.5 truncate">
+                <span>${p.flag}</span>
+                <span class="truncate">${p.country}</span>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-white leading-tight mt-0.5 truncate group-hover:text-dusk-200 transition">${p.name}</h3>
+              <div class="flex items-center justify-between mt-1.5 pt-1.5 border-t border-white/10">
+                <span class="text-[11px] text-rain-300/85">${p.profession}</span>
+                <span class="text-[11px] font-medium text-dusk-300 group-hover:translate-x-0.5 transition">View Profile &rarr;</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Smart image fallback on error
+        const img = card.querySelector('img');
+        img.addEventListener('error', () => {
+          img.src = p.fallback;
+        });
+
+        // Favorite toggle without opening modal
+        const favBtn = card.querySelector(`[data-fav-rank="${p.rank}"]`);
+        favBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFavorite(p.rank);
+        });
+
+        // Open profile modal on card click
+        card.addEventListener('click', () => openModal(p.rank));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(p.rank);
+          }
+        });
+
+        frag.appendChild(card);
+      });
+      grid.appendChild(frag);
+    }
+
+    function toggleFavorite(rank) {
+      const person = people.find(p => p.rank === rank);
+      if (!person) return;
+      if (favorites.has(rank)) {
+        favorites.delete(rank);
+        showToast(`Removed ${person.name} from Saved`);
+      } else {
+        favorites.add(rank);
+        showToast(`Saved ${person.name} to your Favorites`);
+      }
+      saveFavorites();
+      renderCards();
+      if (currentModalRank === rank) updateModalFavButton(rank);
+    }
+
+    /* =====================================================================
+       6. PROFILE MODAL (BIO, 8-SLIDE THOUGHTS, WORKS, 5 LOOKS)
+       ===================================================================== */
+    const modal = document.getElementById('profileModal');
+    let currentModalRank = null;
+    let currentThoughtIdx = 0;
+    let currentLookIdx = 0;
+
+    function updateModalFavButton(rank) {
+      const isFav = favorites.has(rank);
+      const icon = document.getElementById('modalFavIcon');
+      const label = document.getElementById('modalFavLabel');
+      icon.setAttribute('fill', isFav ? 'currentColor' : 'none');
+      icon.classList.toggle('text-dusk-400', isFav);
+      label.textContent = isFav ? 'Saved' : 'Save';
+    }
+
+    function renderThoughtSlide(person) {
+      const t = person.thoughts[currentThoughtIdx];
+      document.getElementById('thoughtCounter').textContent = `${currentThoughtIdx + 1} / ${person.thoughts.length}`;
+      document.getElementById('thoughtPhaseBadge').textContent = t.phase;
+      document.getElementById('thoughtStepLabel').textContent = `Thought 0${currentThoughtIdx + 1}`;
+      document.getElementById('thoughtQuote').textContent = `“${t.quote}”`;
+
+      const dotsWrap = document.getElementById('thoughtDots');
+      dotsWrap.innerHTML = '';
+      person.thoughts.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to thought ${idx + 1}`);
+        dot.className = `h-2 rounded-full transition-all ${
+          idx === currentThoughtIdx ? 'w-7 bg-dusk-400' : 'w-2 bg-rain-300/30 hover:bg-rain-300/60'
+        }`;
+        dot.addEventListener('click', () => {
+          currentThoughtIdx = idx;
+          renderThoughtSlide(person);
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    function renderLooks(person) {
+      const grid = document.getElementById('looksGrid');
+      grid.innerHTML = '';
+      person.looks.forEach((look, idx) => {
+        const active = idx === currentLookIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `rounded-xl overflow-hidden text-left border transition active:scale-95 ${
+          active ? 'border-dusk-400 ring-1 ring-dusk-400/60' : 'border-rain-300/15 hover:border-rain-300/45'
+        }`;
+        btn.innerHTML = `
+          <div class="aspect-[5/6] bg-ash-950 overflow-hidden">
+            <img src="${generateLookSVG(look, person, idx)}" alt="${look.title}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-2 bg-ash-950/80">
+            <div class="text-[11px] font-medium text-white truncate">${look.title}</div>
+            <div class="text-[10px] text-rain-300/70 truncate">${look.era}</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          currentLookIdx = idx;
+          renderLooks(person);
+        });
+        grid.appendChild(btn);
+      });
+
+      const selected = person.looks[currentLookIdx];
+      document.getElementById('activeLookLabel').textContent = `Look ${currentLookIdx + 1} of ${person.looks.length}`;
+      document.getElementById('lookDetailTitle').textContent = selected.title;
+      document.getElementById('lookDetailEra').textContent = `• ${selected.era}`;
+      document.getElementById('lookDetailDesc').textContent = selected.desc;
+      document.getElementById('lookDetailSwatch').style.backgroundColor = selected.swatch || '#5a8399';
+    }
+
+    function openModal(rank) {
+      const person = people.find(p => p.rank === rank);
+      if (!person) return;
+      currentModalRank = rank;
+      currentThoughtIdx = 0;
+      currentLookIdx = 0;
+
+      document.getElementById('modalRankBadge').textContent = `#${person.rank}`;
+      document.getElementById('modalTopName').textContent = person.name;
+      document.getElementById('modalFullName').textContent = person.name;
+      document.getElementById('modalTagline').textContent = person.tagline;
+      document.getElementById('modalBio').textContent = person.bio;
+      document.getElementById('modalProfessionBadge').textContent = person.profession;
+      document.getElementById('modalOriginBadge').textContent = `${person.flag} ${person.country}`;
+      document.getElementById('modalBornBadge').textContent = person.born;
+      document.getElementById('modalRegionPill').textContent = `${person.region} • Rank #${person.rank}`;
+
+      const portrait = document.getElementById('modalPortrait');
+      portrait.src = person.image || person.fallback;
+      portrait.onerror = () => { portrait.src = person.fallback; };
+
+      // Wiki search helper link
+      document.getElementById('wikiSearchLink').href =
+        `https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(person.name)}`;
+
+      // Notable Works Pills
+      const worksEl = document.getElementById('modalWorks');
+      worksEl.innerHTML = '';
+      person.works.forEach(w => {
+        const pill = document.createElement('span');
+        pill.className = 'px-3 py-1.5 rounded-xl bg-ash-800/90 border border-rain-300/20 text-xs text-rain-100';
+        pill.textContent = w;
+        worksEl.appendChild(pill);
+      });
+
+      updateModalFavButton(rank);
+      renderThoughtSlide(person);
+      renderLooks(person);
+
+      // Prev / Next Man navigation
+      const prevRank = rank === 1 ? 100 : rank - 1;
+      const nextRank = rank === 100 ? 1 : rank + 1;
+      const prevMan = people.find(p => p.rank === prevRank);
+      const nextMan = people.find(p => p.rank === nextRank);
+      document.getElementById('prevManLabel').textContent = `#${prevMan.rank} ${prevMan.name.split('(')[0].trim()}`;
+      document.getElementById('nextManLabel').textContent = `#${nextMan.rank} ${nextMan.name.split('(')[0].trim()}`;
+
+      document.getElementById('modalBody').scrollTop = 0;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      currentModalRank = null;
+    }
+
+    /* =====================================================================
+       7. EVENT LISTENERS
+       ===================================================================== */
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById('modalFavBtn').addEventListener('click', () => {
+      if (currentModalRank) toggleFavorite(currentModalRank);
+    });
+
+    document.getElementById('refreshPortraitBtn').addEventListener('click', () => {
+      const person = people.find(p => p.rank === currentModalRank);
+      if (!person) return;
+      const portrait = document.getElementById('modalPortrait');
+      if (person.image) {
+        portrait.src = `${person.image}?t=${Date.now()}`;
+        showToast(`Refreshing web portrait for ${person.name}`);
+      } else {
+        portrait.src = person.fallback;
+        showToast(`Editorial portrait active — tap "Web ↗" for Wikipedia`);
+      }
+    });
+
+    document.getElementById('prevThoughtBtn').addEventListener('click', () => {
+      const person = people.find(p => p.rank === currentModalRank);
+      if (!person) return;
+      currentThoughtIdx = (currentThoughtIdx - 1 + person.thoughts.length) % person.thoughts.length;
+      renderThoughtSlide(person);
+    });
+
+    document.getElementById('nextThoughtBtn').addEventListener('click', () => {
+      const person = people.find(p => p.rank === currentModalRank);
+      if (!person) return;
+      currentThoughtIdx = (currentThoughtIdx + 1) % person.thoughts.length;
+      renderThoughtSlide(person);
+    });
+
+    document.getElementById('prevManBtn').addEventListener('click', () => {
+      if (!currentModalRank) return;
+      openModal(currentModalRank === 1 ? 100 : currentModalRank - 1);
+    });
+
+    document.getElementById('nextManBtn').addEventListener('click', () => {
+      if (!currentModalRank) return;
+      openModal(currentModalRank === 100 ? 1 : currentModalRank + 1);
+    });
+
+    // Keyboard support inside modal
+    window.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight') {
+        const person = people.find(p => p.rank === currentModalRank);
+        if (!person) return;
+        currentThoughtIdx = (currentThoughtIdx + 1) % person.thoughts.length;
+        renderThoughtSlide(person);
+      }
+      if (e.key === 'ArrowLeft') {
+        const person = people.find(p => p.rank === currentModalRank);
+        if (!person) return;
+        currentThoughtIdx = (currentThoughtIdx - 1 + person.thoughts.length) % person.thoughts.length;
+        renderThoughtSlide(person);
+      }
+    });
+
+    // Search Input
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderCards();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards();
+    });
+
+    // Profession Select
+    document.getElementById('professionSelect').addEventListener('change', (e) => {
+      activeProfession = e.target.value;
+      renderCards();
+    });
+
+    // Saved Favorites Filter Button
+    document.getElementById('favFilterBtn').addEventListener('click', () => {
+      showFavsOnly = !showFavsOnly;
+      const btn = document.getElementById('favFilterBtn');
+      btn.classList.toggle('bg-dusk-400/20', showFavsOnly);
+      btn.classList.toggle('border-dusk-400/50', showFavsOnly);
+      renderCards();
+      showToast(showFavsOnly ? 'Showing Saved Favorites' : 'Showing All 100 Men');
+    });
+
+    // Reset Filters
+    document.getElementById('resetAllFiltersBtn').addEventListener('click', () => {
+      activeRegion = 'All';
+      activeProfession = 'All';
+      searchQuery = '';
+      showFavsOnly = false;
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      document.getElementById('professionSelect').value = 'All';
+      document.getElementById('favFilterBtn').classList.remove('bg-dusk-400/20', 'border-dusk-400/50');
+      renderRegionChips();
+      renderCards();
+    });
+
+    // Jump to #7 Dev
+    function jumpToDev() {
+      activeRegion = 'All';
+      activeProfession = 'All';
+      searchQuery = '';
+      showFavsOnly = false;
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      document.getElementById('professionSelect').value = 'All';
+      renderRegionChips();
+      renderCards();
+      setTimeout(() => {
+        const el = document.getElementById('card-rank-7');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        openModal(7);
+      }, 120);
+    }
+    document.getElementById('jumpDevBtn').addEventListener('click', jumpToDev);
+    document.getElementById('heroDevCardBtn').addEventListener('click', () => openModal(7));
+
+    // Rain Effect Toggle
+    document.getElementById('rainToggleBtn').addEventListener('click', () => {
+      rainEnabled = !rainEnabled;
+      rainCanvas.classList.toggle('hidden-rain', !rainEnabled);
+      document.getElementById('rainToggleLabel').textContent = rainEnabled ? 'Rain: On' : 'Rain: Off';
+      showToast(rainEnabled ? 'Summer Raindrop glass effect enabled' : 'Summer Raindrop glass effect paused');
+    });
+
+    /* Initialize */
+    saveFavorites();
+    renderRegionChips();
+    renderCards();
+  </script>
+</body>
+</html>
